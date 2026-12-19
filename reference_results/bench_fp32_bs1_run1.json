@@ -1,0 +1,66 @@
+{
+  "environment": {
+    "timestamp": "2026-12-19 20:39:06",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "driver": "595.112.07",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "cudnn": 91002,
+    "python": "3.11.10",
+    "nvcc": "Build cuda_12.8.r12.8/compiler.35583870_0",
+    "ac_power": true,
+    "power_profile": "performance",
+    "tf32": false,
+    "cudnn_benchmark": true,
+    "warmup": 30,
+    "iters": 100,
+    "repeats": 7,
+    "weights": "random (seed 0), BN statistics randomised; latency only, not accuracy"
+  },
+  "results": [
+    {
+      "batch": 1,
+      "variant": "eager",
+      "median_ms": 4.351561584472656,
+      "min_ms": 4.272913513183593,
+      "max_ms": 4.375275573730469,
+      "img_per_s": 229.8025618132634,
+      "rel_diff": 0.0,
+      "peak_mem_MB": 319.35791015625,
+      "cuda_kernels": 204
+    },
+    {
+      "batch": 1,
+      "variant": "fold",
+      "median_ms": 4.319754943847657,
+      "min_ms": 4.277002563476563,
+      "max_ms": 4.332843933105469,
+      "img_per_s": 231.49461323592774,
+      "rel_diff": 4.7574124550919805e-07,
+      "peak_mem_MB": 317.55419921875,
+      "cuda_kernels": 204
+    },
+    {
+      "batch": 1,
+      "variant": "kernel",
+      "median_ms": 4.152745361328125,
+      "min_ms": 4.141096496582032,
+      "max_ms": 4.169186706542969,
+      "img_per_s": 240.80455529789128,
+      "rel_diff": 4.7574124550919805e-07,
+      "peak_mem_MB": 317.55419921875,
+      "cuda_kernels": 139
+    },
+    {
+      "batch": 1,
+      "variant": "compile",
+      "median_ms": 5.0880364990234375,
+      "min_ms": 5.055006713867187,
+      "max_ms": 5.104809265136719,
+      "img_per_s": 196.53947061738512,
+      "rel_diff": 9.368442874801985e-07,
+      "peak_mem_MB": 321.5,
+      "cuda_kernels": 202
+    }
+  ]
+}

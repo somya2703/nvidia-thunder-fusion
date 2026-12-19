@@ -1,0 +1,27 @@
+batch 1, tf32=False, 20 profiled forwards per variant
+
+eager   wall 4.266 ms | GPU-busy 4.115 ms | kernels 208
+   conv/gemm                       3.608 ms   87.0 kernels
+   batchnorm                       0.253 ms   53.0 kernels
+   elementwise (bias/add/relu)     0.183 ms   65.0 kernels
+   other                           0.072 ms    3.0 kernels
+      other: 0.049 ms  void gemv2T_kernel_val<int, int, float, float, float, float, 128, 16, 
+      other: 0.018 ms  void at::native::(anonymous namespace)::max_pool_forward_nchw<float>(i
+      other: 0.005 ms  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at:
+
+fold    wall 4.214 ms | GPU-busy 4.182 ms | kernels 208
+   conv/gemm                       3.699 ms   87.0 kernels
+   elementwise (bias/add/relu)     0.413 ms  118.0 kernels
+   other                           0.071 ms    3.0 kernels
+      other: 0.046 ms  void gemv2T_kernel_val<int, int, float, float, float, float, 128, 16, 
+      other: 0.019 ms  void at::native::(anonymous namespace)::max_pool_forward_nchw<float>(i
+      other: 0.005 ms  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at:
+
+kernel  wall 4.072 ms | GPU-busy 4.098 ms | kernels 143
+   conv/gemm                       3.725 ms   87.0 kernels
+   epilogue (ours)                 0.277 ms   49.0 kernels
+   other                           0.071 ms    3.0 kernels
+   elementwise (bias/add/relu)     0.026 ms    4.0 kernels
+      other: 0.046 ms  void gemv2T_kernel_val<int, int, float, float, float, float, 128, 16, 
+      other: 0.019 ms  void at::native::(anonymous namespace)::max_pool_forward_nchw<float>(i
+      other: 0.005 ms  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at:

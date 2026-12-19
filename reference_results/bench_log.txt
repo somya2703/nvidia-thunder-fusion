@@ -1,0 +1,72 @@
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  1 eager         4.352    4.273    4.375     229.8      204     319   0.0e+00
+  1 fold          4.320    4.277    4.333     231.5      204     318   4.8e-07
+  1 kernel        4.153    4.141    4.169     240.8      139     318   4.8e-07
+  1 compile       5.088    5.055    5.105     196.5      202     322   9.4e-07
+wrote results_summary/bench_fp32_bs1_run1.json
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  8 eager        20.589   20.529   20.622     388.5      227     392   0.0e+00
+  8 fold         19.764   19.710   19.815     404.8      227     374   8.1e-07
+  8 kernel       17.592   17.499   17.647     454.8      162     374   8.1e-07
+  8 compile      21.733   21.653   21.777     368.1      200     368   1.3e-06
+wrote results_summary/bench_fp32_bs8_run1.json
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  1 eager         4.365    4.282    4.390     229.1      205     319   0.0e+00
+  1 fold          4.329    4.306    4.336     231.0      205     318   4.8e-07
+  1 kernel        4.161    4.151    4.164     240.3      140     318   4.8e-07
+  1 compile       5.134    5.115    5.154     194.8      205     322   9.4e-07
+wrote results_summary/bench_fp32_bs1_run2.json
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  8 eager        20.996   20.922   21.017     381.0      228     392   0.0e+00
+  8 fold         20.176   20.150   20.209     396.5      228     374   8.1e-07
+  8 kernel       18.005   17.949   18.036     444.3      163     374   8.1e-07
+  8 compile      22.055   22.033   22.095     362.7      197     368   1.2e-06
+wrote results_summary/bench_fp32_bs8_run2.json
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  1 eager         4.388    4.317    4.416     227.9      208     319   0.0e+00
+  1 fold          4.351    4.323    4.372     229.8      208     318   4.8e-07
+  1 kernel        4.180    4.161    4.203     239.2      143     318   4.8e-07
+  1 compile       5.166    5.129    5.189     193.6      205     322   9.4e-07
+wrote results_summary/bench_fp32_bs1_run3.json
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  8 eager        20.858   20.738   20.879     383.6      228     392   0.0e+00
+  8 fold         20.025   19.977   20.057     399.5      228     374   8.1e-07
+  8 kernel       17.847   17.787   17.873     448.2      163     374   8.1e-07
+  8 compile      22.293   22.225   22.309     358.9      215     368   1.2e-06
+wrote results_summary/bench_fp32_bs8_run3.json
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  1 eager         2.808    2.796    2.819     356.1      199     319   0.0e+00
+  1 fold          2.744    2.716    2.763     364.4      199     319   8.7e-04
+  1 kernel        2.597    2.552    2.608     385.1      134     319   8.7e-04
+  1 compile       2.993    2.988    3.034     334.2      174     328   2.7e-04
+wrote results_summary/bench_tf32_bs1_run1.json
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  8 eager        17.343   17.126   17.371     461.3      222     392   0.0e+00
+  8 fold         16.579   16.283   16.641     482.5      222     378   1.1e-03
+  8 kernel       14.033   13.801   14.062     570.1      157     378   1.1e-03
+  8 compile      13.691   13.500   13.724     584.3      159     368   5.2e-04
+wrote results_summary/bench_tf32_bs8_run1.json
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  1 eager         2.785    2.766    2.811     359.0      199     319   0.0e+00
+  1 fold          2.700    2.675    2.756     370.4      199     319   8.9e-04
+  1 kernel        2.555    2.540    2.600     391.4      134     319   8.9e-04
+  1 compile       2.980    2.932    3.033     335.6      174     328   2.9e-04
+wrote results_summary/bench_tf32_bs1_run2.json
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  8 eager        16.994   16.882   17.090     470.8      222     392   0.0e+00
+  8 fold         16.223   16.188   16.238     493.1      222     378   1.1e-03
+  8 kernel       13.744   13.716   13.794     582.1      157     378   1.1e-03
+  8 compile      13.470   13.433   13.570     593.9      159     368   5.2e-04
+wrote results_summary/bench_tf32_bs8_run2.json
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  1 eager         2.796    2.760    2.832     357.7      199     319   0.0e+00
+  1 fold          2.718    2.700    2.739     367.9      199     319   8.9e-04
+  1 kernel        2.560    2.553    2.606     390.6      134     319   8.9e-04
+  1 compile       2.924    2.907    3.011     342.0      176     328   2.6e-04
+wrote results_summary/bench_tf32_bs1_run3.json
+ bs variant   median ms      min      max     img/s  kernels      MB  rel diff
+  8 eager        17.292   17.192   17.319     462.6      222     392   0.0e+00
+  8 fold         16.506   16.485   16.526     484.7      222     378   1.1e-03
+  8 kernel       13.991   13.954   14.003     571.8      157     378   1.1e-03
+  8 compile      13.697   13.682   13.703     584.1      159     368   5.4e-04
+wrote results_summary/bench_tf32_bs8_run3.json

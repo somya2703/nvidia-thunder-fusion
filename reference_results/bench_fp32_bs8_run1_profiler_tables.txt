@@ -1,0 +1,82 @@
+===== bs8_eager
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                           aten::conv2d         0.15%      29.133us         9.88%       1.940ms      36.598us       0.000us         0.00%      13.521ms     255.121us            53  
+                                      aten::convolution         0.12%      23.177us         9.73%       1.911ms      36.048us       0.000us         0.00%      13.521ms     255.121us            53  
+                                     aten::_convolution         0.33%      64.401us         9.62%       1.887ms      35.611us       0.000us         0.00%      13.521ms     255.121us            53  
+                                aten::cudnn_convolution         2.62%     514.384us         9.29%       1.823ms      34.396us      13.032ms        67.43%      13.521ms     255.121us            53  
+      _5x_cudnn_ampere_scudnn_128x128_relu_medium_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us       7.503ms        38.82%       7.503ms     234.456us            32  
+_5x_cudnn_ampere_scudnn_winograd_128x128_ldg1_ldg4_r...         0.00%       0.000us         0.00%       0.000us       0.000us       2.584ms        13.37%       2.584ms     234.883us            11  
+                                       aten::batch_norm         0.14%      27.862us         4.25%     833.443us      15.725us       0.000us         0.00%       2.310ms      43.576us            53  
+                           aten::_batch_norm_impl_index         0.23%      45.247us         4.10%     805.581us      15.200us       0.000us         0.00%       2.310ms      43.576us            53  
+                                 aten::cudnn_batch_norm         1.54%     301.700us         3.87%     760.334us      14.346us       2.310ms        11.95%       2.310ms      43.576us            53  
+void cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float,...         0.00%       0.000us         0.00%       0.000us       0.000us       2.310ms        11.95%       2.310ms      43.576us            53  
+                                             aten::add_         0.19%      37.743us         0.41%      80.589us       5.037us       2.109ms        10.91%       2.109ms     131.819us            16  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       2.109ms        10.91%       2.109ms     131.819us            16  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 19.627ms
+Self CUDA time total: 19.326ms
+
+
+===== bs8_fold
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                           aten::conv2d         0.14%      28.397us        10.97%       2.213ms      41.751us       0.000us         0.00%      15.631ms     294.917us            53  
+                                      aten::convolution         0.13%      26.749us        10.83%       2.184ms      41.215us       0.000us         0.00%      15.631ms     294.917us            53  
+                                     aten::_convolution         0.53%     107.808us        10.69%       2.158ms      40.710us       0.000us         0.00%      15.631ms     294.917us            53  
+                                aten::cudnn_convolution         2.21%     446.870us         8.83%       1.782ms      33.629us      13.264ms        68.27%      13.644ms     257.428us            53  
+      _5x_cudnn_ampere_scudnn_128x128_relu_medium_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us       7.621ms        39.23%       7.621ms     238.146us            32  
+                                             aten::add_         0.72%     145.633us         1.41%     285.121us       4.132us       3.967ms        20.42%       3.967ms      57.491us            69  
+_5x_cudnn_ampere_scudnn_winograd_128x128_ldg1_ldg4_r...         0.00%       0.000us         0.00%       0.000us       0.000us       2.801ms        14.42%       2.801ms     254.594us            11  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       1.987ms        10.23%       1.987ms      37.489us            53  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.980ms        10.19%       1.980ms     123.747us            16  
+                                            aten::relu_         0.22%      43.510us         1.12%     226.538us       4.623us       0.000us         0.00%       1.848ms      37.724us            49  
+                                       aten::clamp_min_         0.41%      82.733us         0.91%     183.028us       3.735us       1.848ms         9.51%       1.848ms      37.724us            49  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.848ms         9.51%       1.848ms      37.724us            49  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 20.178ms
+Self CUDA time total: 19.428ms
+
+
+===== bs8_kernel
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                           aten::conv2d         0.12%      21.169us         6.49%       1.121ms      21.142us       0.000us         0.00%      14.568ms     274.871us            53  
+                                      aten::convolution         0.15%      26.589us         6.37%       1.099ms      20.742us       0.000us         0.00%      14.568ms     274.871us            53  
+                                     aten::_convolution         0.42%      72.629us         6.21%       1.073ms      20.241us       0.000us         0.00%      14.568ms     274.871us            53  
+                                aten::cudnn_convolution         2.50%     431.975us         5.50%     950.165us      17.928us      13.875ms        79.60%      14.261ms     269.071us            53  
+      _5x_cudnn_ampere_scudnn_128x128_relu_medium_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us       8.131ms        46.64%       8.131ms     254.084us            32  
+_5x_cudnn_ampere_scudnn_winograd_128x128_ldg1_ldg4_r...         0.00%       0.000us         0.00%       0.000us       0.000us       2.856ms        16.39%       2.856ms     259.653us            11  
+void (anonymous namespace)::epilogue_kernel<true>(fl...         0.00%       0.000us         0.00%       0.000us       0.000us       2.160ms        12.39%       2.160ms     135.005us            16  
+        _5x_cudnn_ampere_scudnn_128x32_relu_small_nn_v1         0.00%       0.000us         0.00%       0.000us       0.000us       1.156ms         6.63%       1.156ms     192.584us             6  
+_5x_cudnn_ampere_scudnn_128x64_relu_xregs_large_nn_v...         0.00%       0.000us         0.00%       0.000us       0.000us       1.108ms         6.35%       1.108ms     369.170us             3  
+void (anonymous namespace)::epilogue_kernel<false>(f...         0.00%       0.000us         0.00%       0.000us       0.000us     795.683us         4.56%     795.683us      24.112us            33  
+void implicit_convolve_sgemm<float, float, 512, 6, 8...         0.00%       0.000us         0.00%       0.000us       0.000us     432.496us         2.48%     432.496us     432.496us             1  
+                                Activity Buffer Request         1.58%     272.330us         1.58%     272.330us     272.330us     385.265us         2.21%     385.265us     385.265us             1  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 17.269ms
+Self CUDA time total: 17.431ms
+
+
+===== bs8_compile
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                             Torch-Compiled Region: 0/0         3.15%     742.401us        15.34%       3.614ms       3.614ms       0.000us         0.00%      21.608ms      21.608ms             1  
+                                      aten::convolution         0.12%      28.938us         3.31%     780.464us      14.726us       0.000us         0.00%      18.225ms     343.872us            53  
+                                     aten::_convolution         0.25%      57.752us         3.19%     751.526us      14.180us       0.000us         0.00%      18.225ms     343.872us            53  
+                                aten::cudnn_convolution         1.81%     426.526us         2.94%     693.774us      13.090us      18.225ms        84.34%      18.225ms     343.872us            53  
+void convolve_common_engine_float_NHWC<float, float,...         0.00%       0.000us         0.00%       0.000us       0.000us       7.750ms        35.87%       7.750ms     369.038us            21  
+void convolve_common_engine_float_NHWC<float, float,...         0.00%       0.000us         0.00%       0.000us       0.000us       3.545ms        16.41%       3.545ms     393.919us             9  
+_5x_cudnn_ampere_scudnn_winograd_128x128_ldg1_ldg4_r...         0.00%       0.000us         0.00%       0.000us       0.000us       2.876ms        13.31%       2.876ms     261.424us            11  
+void precomputed_convolve_sgemm<float, 128, 6, 7, 3,...         0.00%       0.000us         0.00%       0.000us       0.000us       2.699ms        12.49%       2.699ms     245.408us            11  
+triton_poi_fused__native_batch_norm_legit_no_trainin...         0.06%      14.165us         0.08%      19.379us       9.689us     831.809us         3.85%     831.809us     415.905us             2  
+triton_poi_fused__native_batch_norm_legit_no_trainin...         0.00%       0.000us         0.00%       0.000us       0.000us     831.809us         3.85%     831.809us     415.905us             2  
+void convolve_common_engine_float_NHWC<float, float,...         0.00%       0.000us         0.00%       0.000us       0.000us     609.865us         2.82%     609.865us     609.865us             1  
+void cudnn::engines_precompiled::nhwcToNchwKernel<fl...         0.00%       0.000us         0.00%       0.000us       0.000us     458.415us         2.12%     458.415us      13.891us            33  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 23.562ms
+Self CUDA time total: 21.608ms

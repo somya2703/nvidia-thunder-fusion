@@ -1,0 +1,18 @@
+{
+ "timestamp": "2026-12-19 20:40:12",
+ "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "driver": "595.112.07",
+ "torch": "2.8.0+cu128",
+ "torch_cuda": "12.8",
+ "cudnn": 91002,
+ "python": "3.11.10",
+ "nvcc": "Build cuda_12.8.r12.8/compiler.35583870_0",
+ "ac_power": true,
+ "power_profile": "performance",
+ "tf32": false,
+ "cudnn_benchmark": true,
+ "warmup": 30,
+ "iters": 100,
+ "repeats": 7,
+ "weights": "random (seed 0), BN statistics randomised; latency only, not accuracy"
+}

@@ -1,0 +1,27 @@
+batch 8, tf32=False, 20 profiled forwards per variant
+
+eager   wall 20.600 ms | GPU-busy 20.364 ms | kernels 228
+   conv/gemm                      13.833 ms  107.0 kernels
+   elementwise (bias/add/relu)     3.713 ms   65.0 kernels
+   batchnorm                       2.507 ms   53.0 kernels
+   other                           0.312 ms    3.0 kernels
+      other: 0.284 ms  void at::native::(anonymous namespace)::max_pool_forward_nchw<float>(i
+      other: 0.026 ms  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at:
+      other: 0.002 ms  void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, f
+
+fold    wall 19.848 ms | GPU-busy 19.595 ms | kernels 228
+   conv/gemm                      13.782 ms  107.0 kernels
+   elementwise (bias/add/relu)     5.512 ms  118.0 kernels
+   other                           0.301 ms    3.0 kernels
+      other: 0.273 ms  void at::native::(anonymous namespace)::max_pool_forward_nchw<float>(i
+      other: 0.026 ms  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at:
+      other: 0.002 ms  void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, f
+
+kernel  wall 17.694 ms | GPU-busy 18.030 ms | kernels 163
+   conv/gemm                      14.330 ms  106.9 kernels
+   epilogue (ours)                 3.112 ms   49.0 kernels
+   elementwise (bias/add/relu)     0.316 ms    4.0 kernels
+   other                           0.273 ms    3.0 kernels
+      other: 0.244 ms  void at::native::(anonymous namespace)::max_pool_forward_nchw<float>(i
+      other: 0.027 ms  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at:
+      other: 0.002 ms  void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, f
