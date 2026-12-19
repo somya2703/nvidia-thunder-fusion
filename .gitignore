@@ -14,18 +14,18 @@ venv/
 .vscode/
 
 # CUDA / build artifacts
-part_g_resnet50_bottleneck/build/
 *.so
 *.o
 *.pt
 
-# Benchmark results / profiling / summary
-results/
+# Generated results (a curated snapshot lives in reference_results/)
 results_summary/
 *.json
 *.csv
 *.png
 *.log
+!reference_results/
+!reference_results/**
 
 # OS
 .DS_Store
